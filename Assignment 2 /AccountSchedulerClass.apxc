@@ -17,7 +17,7 @@ public with sharing class AccountSchedulerClass implements Schedulable {
         }
 
         if (!recsToUpdate.isEmpty()) {
-            update as user recsToUpdatex;
+            update as user recsToUpdate;
         }
     }
 }
