@@ -1,0 +1,23 @@
+public with sharing class AccountSchedulerClass implements Schedulable {
+
+    public void execute(SchedulableContext sc) {
+        Date cutoffDate = Date.today().addDays(-90);
+
+        List<Account> recsToUpdate = [
+            SELECT Id, LastActivityDate, Account_Status__c
+            FROM Account
+            WHERE Account_Status__c = 'Active'
+              AND LastActivityDate != null
+              AND LastActivityDate < :cutoffDate
+            LIMIT 10000
+        ];
+
+        for (Account a : recsToUpdate) {
+            a.Account_Status__c = 'Inactive';
+        }
+
+        if (!recsToUpdate.isEmpty()) {
+            update as user recsToUpdatex;
+        }
+    }
+}
